@@ -1,0 +1,12 @@
+import { drizzle, DrizzleD1Database } from 'drizzle-orm/d1'
+import type { D1Database } from '@cloudflare/workers-types'
+import * as schema from './schema'
+
+export type Database = DrizzleD1Database<typeof schema>
+
+/**
+ * Creates or retrieves the typed Drizzle D1 database instance.
+ */
+export function createDb(d1: D1Database): Database {
+  return drizzle(d1, { schema })
+}

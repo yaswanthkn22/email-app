@@ -1,0 +1,24 @@
+name = "email-app"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "email-api-db"
+database_id = "local-d1-id"
+migrations_dir = "drizzle"
+
+# Cloudflare KV for sub-millisecond API Key cache
+[[kv_namespaces]]
+binding = "API_KEY_KV"
+id = "local-kv-id"
+
+[vars]
+ENVIRONMENT = "development"
+API_BASE_URL = "http://localhost:8787"
+ZONE_MTA_URL = "http://127.0.0.1:12080"
+INTERNAL_MTA_SECRET = "change-me-internal-mta-secret"
+FIREBASE_PROJECT_ID = "your-firebase-project-id"
+TRACKING_DOMAIN = "http://localhost:8787"
